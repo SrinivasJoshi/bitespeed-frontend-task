@@ -1,5 +1,5 @@
-// components/RightSidebar.jsx
 import React from 'react';
+import { nodeSidebars } from '../nodes';
 
 export default function RightSidebar({ onDragStart, selectedNode, updateNodeData, nodes, edges }) {
   const handleInputChange = (value) => {
@@ -20,6 +20,8 @@ export default function RightSidebar({ onDragStart, selectedNode, updateNodeData
     }
   };
 
+  const SpecificNodeSidebar = selectedNode ? nodeSidebars[selectedNode.type] : null;
+
   return (
     <aside
       style={{
@@ -37,7 +39,7 @@ export default function RightSidebar({ onDragStart, selectedNode, updateNodeData
         fontFamily: 'Inter, system-ui, sans-serif',
       }}
     >
-       <button
+      <button
         onClick={handleSave}
         style={{
           padding: '10px 12px',
@@ -54,7 +56,7 @@ export default function RightSidebar({ onDragStart, selectedNode, updateNodeData
       </button>
 
       <h3 style={{ margin: 0, fontSize: 16 }}>Node Library</h3>
-       
+
       <div style={{ marginTop: 12 }}>
         <button
           onDragStart={(event) => onDragStart(event, 'textNode')}
@@ -101,18 +103,16 @@ export default function RightSidebar({ onDragStart, selectedNode, updateNodeData
         </button>
       </div>
 
-      {/* Divider */}
-      <hr style={{ 
-        border: 'none', 
-        borderTop: '1px solid #e6e9ee', 
-        margin: '16px 0' 
+      <hr style={{
+        border: 'none',
+        borderTop: '1px solid #e6e9ee',
+        margin: '16px 0'
       }} />
 
-      {/* Node Properties Section */}
       <div>
         <h3 style={{ margin: 0, fontSize: 16, marginBottom: 12 }}>Properties</h3>
-        
-        {selectedNode ? (
+
+        {selectedNode && SpecificNodeSidebar ? (
           <div style={{
             padding: 12,
             background: 'white',
@@ -125,54 +125,11 @@ export default function RightSidebar({ onDragStart, selectedNode, updateNodeData
                 {selectedNode.type === 'textNode' ? '📝 Text Node' : '🔢 Number Node'}
               </div>
             </div>
-            
+
             <div style={{ marginTop: 12 }}>
-              <label style={{
-                display: 'block',
-                fontSize: 12,
-                fontWeight: 'bold',
-                marginBottom: 6,
-                color: '#374151'
-              }}>
-                {selectedNode.type === 'textNode' ? 'Text Value:' : 'Number Value:'}
-              </label>
-              
-              {selectedNode.type === 'textNode' ? (
-                <input
-                  type="text"
-                  value={selectedNode.data?.value || ''}
-                  onChange={(e) => handleInputChange(e.target.value)}
-                  placeholder="Enter text..."
-                  style={{
-                    width: '100%',
-                    padding: '8px',
-                    border: '1px solid #d1d5db',
-                    borderRadius: '4px',
-                    fontSize: '14px',
-                    outline: 'none',
-                    boxSizing: 'border-box'
-                  }}
-                />
-              ) : (
-                <input
-                  type="number"
-                  value={selectedNode.data?.value || 0}
-                  onChange={(e) => handleInputChange(parseFloat(e.target.value) || 0)}
-                  placeholder="Enter number..."
-                  step="0.01"
-                  style={{
-                    width: '100%',
-                    padding: '8px',
-                    border: '1px solid #d1d5db',
-                    borderRadius: '4px',
-                    fontSize: '14px',
-                    outline: 'none',
-                    boxSizing: 'border-box'
-                  }}
-                />
-              )}
+              <SpecificNodeSidebar node={selectedNode} handleInputChange={handleInputChange} />
             </div>
-            
+
             <div style={{ marginTop: 8, fontSize: 11, color: '#6b7280' }}>
               Node ID: {selectedNode.id}
             </div>

@@ -1,30 +1,32 @@
-// nodes/NumberNode.jsx
-import { Handle, Position } from '@xyflow/react';
+import { Handle, Position, useNodeConnections} from '@xyflow/react';
 
-export function NumberNode({ id, data, isConnectable, selected }) {
-  const displayValue = data?.value !== undefined ? data.value : 0;
-  
+export function TextNode({ id, data, selected }) {
+  const displayValue = data?.value || 'Empty';
+  const connections = useNodeConnections({
+    handleType: 'source',
+  });
+  const outgoingCount = (connections).filter(e => e.source === id).length;  
+
   return (
     <div style={{ 
       padding: '8px', 
-      border: selected ? '2px solid #3b82f6' : '1px solid #3b82f6', 
+      border: selected ? '2px solid #0ea5a4' : '1px solid #0ea5a4', 
       borderRadius: '6px', 
-      background: selected ? '#eff6ff' : 'white',
+      background: selected ? '#f0fdfa' : 'white',
       minWidth: '140px',
       fontSize: '12px',
-      boxShadow: selected ? '0 0 0 2px rgba(59, 130, 246, 0.1)' : '0 1px 4px rgba(0,0,0,0.1)',
+      boxShadow: selected ? '0 0 0 2px rgba(14, 165, 164, 0.2)' : '0 1px 4px rgba(0,0,0,0.1)',
       transition: 'all 0.2s ease'
     }}>
       <Handle
-        id={`target-${id}`}
         type="target"
         position={Position.Left}
-        // isConnectable={isConnectable}
+        isConnectableStart={false}
         style={{ 
-          background: '#3b82f6',
+          background: '#fafafa',
           width: 8,
           height: 8,
-          border: '2px solid white'
+          border: '1px solid #171717'
         }}
       />
       
@@ -35,7 +37,7 @@ export function NumberNode({ id, data, isConnectable, selected }) {
           color: '#374151',
           marginBottom: '4px'
         }}>
-          Number
+          Text
         </div>
         <div style={{
           padding: '4px 6px',
@@ -45,25 +47,21 @@ export function NumberNode({ id, data, isConnectable, selected }) {
           fontSize: '12px',
           color: '#1f2937',
           minHeight: '16px',
-          fontFamily: 'monospace'
+          wordBreak: 'break-word'
         }}>
           {displayValue}
         </div>
       </div>
 
       <Handle
-        id={`source-${id}`}
         type="source"
         position={Position.Right}
-        isConnectableStart={(connection) => {
-          const hasOutgoing = connection.edges?.some((e) => e.source === id);
-          return !hasOutgoing;
-        }}
+        isConnectable={outgoingCount<1}
         style={{ 
-          background: '#3b82f6',
+          background: '#171717',
           width: 8,
           height: 8,
-          border: '2px solid white'
+          border: '1px solid white'
         }}
       />
     </div>
